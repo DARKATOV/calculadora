@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(const MyApp());
@@ -26,11 +26,11 @@ class Calculator extends StatefulWidget {
 
 class _CalculatorState extends State<Calculator> {
   // final List extraButtons = ['AC', 'DE', 'LO', 'RA'];
-  final List primaryButtons = ['AC', '+/-', '%', '/'];
-  final List secundaryButtons = ['7', '8', '9', 'x'];
-  final List thirdsButtons = ['4', '5', '6', '-'];
-  final List fourthButtons = ['1', '2', '3', '+'];
-  final List finalButtons = ['.', '='];
+  final List<String> primaryButtons = ['AC', '+/-', '%', '/'];
+  final List<String> secundaryButtons = ['7', '8', '9', 'x'];
+  final List<String> thirdsButtons = ['4', '5', '6', '-'];
+  final List<String> fourthButtons = ['1', '2', '3', '+'];
+  final List<String> finalButtons = ['.', '='];
 
   Widget calcbutton(String btntxt, Color btncolor, Color txtcolor) {
     return Container(
@@ -58,7 +58,7 @@ class _CalculatorState extends State<Calculator> {
     );
   }
 
-  Widget constructRow(list, dynamic opccionalColor1, dynamic opccionalColor2) {
+  Widget constructRow(List<String> list, dynamic opccionalColor1, dynamic opccionalColor2) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
@@ -96,7 +96,7 @@ class _CalculatorState extends State<Calculator> {
 
   @override
   Widget build(BuildContext context) {
-    final List listsButtons = [
+    final List<List<String>> listsButtons = [
       // extraButtons,
       primaryButtons,
       secundaryButtons,
@@ -192,7 +192,7 @@ class _CalculatorState extends State<Calculator> {
   String opr = '';
   String preOpr = '';
 
-  void calculation(btnText) {
+  void calculation(String btnText) {
     if (btnText == 'AC') {
       text = '0';
       numOne = 0;
